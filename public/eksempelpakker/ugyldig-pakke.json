@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "packId": "ugyldig-eksempel",
+  "contentVersion": "1.0.0",
+  "locale": "nb-NO",
+  "title": "Eksempel på en pakke med feil",
+  "extends": "noellas-dyrehage-grunnspill",
+  "levels": [
+    {
+      "id": "H1",
+      "areaId": "maanen",
+      "track": "språk",
+      "title": "Feil på feil",
+      "goal": "Vise feilmeldinger.",
+      "intro": "Hei!",
+      "animation": "Ingenting.",
+      "sticker": "Feil",
+      "tasks": [
+        {"id":"feil-01","type":"dance","skill":"lyd","prompt":"Dans.","params":{},"assessment":"independent_response"},
+        {"id":"feil-02","type":"count","skill":"telle","prompt":"Tell.","params":{"count":4,"options":[1,2,3],"object":"epler"},"assessment":"independent_response"}
+      ],
+      "requiresCompleted": ["Z9"]
+    }
+  ]
+}

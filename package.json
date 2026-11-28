@@ -1,0 +1,32 @@
+{
+  "name": "noellas-dyrehage",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host --port 4173",
+    "typecheck": "tsc -b --noEmit",
+    "test": "vitest run",
+    "ikoner": "node scripts/lag-ikoner.mjs",
+    "sertifikat": "powershell -ExecutionPolicy Bypass -File scripts/lag-sertifikat.ps1",
+    "lyd": "node scripts/lag-lyd.mjs"
+  },
+  "dependencies": {
+    "@fontsource/andika": "^5.3.0",
+    "@fontsource/baloo-2": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "fake-indexeddb": "^6.2.8",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

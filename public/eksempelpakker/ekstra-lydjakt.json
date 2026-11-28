@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "packId": "ekstra-lydjakt",
+  "contentVersion": "1.0.0",
+  "locale": "nb-NO",
+  "title": "Luthers ekstra lydjakt",
+  "extends": "noellas-dyrehage-grunnspill",
+  "extraTasks": [
+    {
+      "levelId": "H1",
+      "task": {"id":"x-h1-lyd-l","type":"sound","skill":"lyd","prompt":"Hvilken bokstav lager denne lyden?","params":{"letter":"l","options":["m","l","s"]},"assessment":"independent_response","audio":{"promptCueId":"instruksjon-x-h1-lyd-l","stimulusCueId":"lyd-l"}}
+    }
+  ],
+  "levels": [
+    {
+      "id": "HX1",
+      "areaId": "hage",
+      "track": "språk",
+      "title": "Luther leter i lomma",
+      "goal": "Høre og velge lydene l og a, og spore liten l.",
+      "intro": "Jeg har funnet en lomme på skjerfet mitt. Det ligger lyder i den!",
+      "animation": "Luther leter i skjerfet og finner en bitte liten l og en kjeks.",
+      "sticker": "Luther leter i lomma",
+      "tasks": [
+        {"id":"hx1-oppgave-01","type":"sound","skill":"lyd","prompt":"Trykk på bokstaven som lager denne lyden.","params":{"letter":"l","options":["l","i"]},"assessment":"independent_response","audio":{"promptCueId":"instruksjon-hx1-oppgave-01","stimulusCueId":"lyd-l"}},
+        {"id":"hx1-oppgave-02","type":"first","skill":"førstelyd","prompt":"Hør første lyden i «lam». Velg bokstaven.","params":{"word":"lam","letter":"l","options":["s","l","m"]},"assessment":"independent_response","audio":{"promptCueId":"instruksjon-hx1-oppgave-02","stimulusCueId":"ord-lam"}},
+        {"id":"hx1-oppgave-03","type":"trace","skill":"sporing_bokstav","prompt":"Start ved prikken og tegn en liten l.","params":{"target":"l","guide":"narrow","pathRef":"tegn-u006c"},"assessment":"completion_only","audio":{"promptCueId":"instruksjon-hx1-oppgave-03"}}
+      ],
+      "requiresCompleted": ["H1"]
+    }
+  ]
+}

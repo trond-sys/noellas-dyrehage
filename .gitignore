@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.log
+.impeccable/review
+illustrasjoner/*.zip
+.elevenlabs.key
+lyd/prove-*.mp3
+dev.pfx

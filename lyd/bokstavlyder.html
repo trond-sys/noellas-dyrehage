@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bokstavlyder til godkjenning</title>
+    <style>
+      body { font-family: system-ui, sans-serif; background: #fbe5bb; color: #3a2a1e; margin: 0; padding: 28px; }
+      h1 { font-size: 26px; margin: 0 0 6px; }
+      p { max-width: 70ch; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; max-width: 1100px; }
+      .card { background: #fff6e2; border: 3px solid #3a2a1e; border-radius: 16px; padding: 12px 14px; }
+      .card h2 { margin: 0; font-size: 34px; display: flex; align-items: baseline; gap: 10px; }
+      .card h2 small { font-size: 15px; color: #6a5646; font-weight: 400; }
+      .card .how { font-size: 14px; color: #6a5646; margin: 4px 0 6px; min-height: 2.6em; }
+      audio { width: 100%; }
+      label { display: inline-flex; gap: 6px; align-items: center; font-weight: 700; margin-top: 6px; }
+      pre { background: #fff6e2; border: 2px dashed #3a2a1e; border-radius: 12px; padding: 12px; max-width: 1100px; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>Bokstavlyder til godkjenning</h1>
+    <p>Dette er talesyntesens forsøk på rene bokstavlyder. Hør hver lyd. Den er riktig bare når det er <strong>lyden alene</strong>, uten vokal etter (altså «sss», ikke «ess», og «k», ikke «kå»). Kryss av de som holder; kommandoen nederst legger dem i appen. De som ikke holder, spiller du inn selv i voksendelen.</p>
+    <div class="grid" id="grid"></div>
+    <h2 style="font-size:20px">Kommando</h2>
+    <pre id="cmd">node scripts/lag-lyd.mjs --godkjenn (ingen valgt ennå)</pre>
+    <script>
+      const L = [
+        ['a', 'Lang a som i «ape».'], ['b', 'Kort b, uten e etter. Ikke «be».'], ['d', 'Kort d, uten e etter. Ikke «de».'],
+        ['e', 'Lang e som i «esel».'], ['f', 'Lang f-lyd, bare luft. Ikke «eff».'], ['g', 'Kort g, uten e etter. Ikke «ge».'],
+        ['h', 'Bare pust. Ikke «hå».'], ['i', 'Lang i som i «is».'], ['j', 'Lang j-lyd som i «jakke». Ikke «je».'],
+        ['k', 'Kort k, uten vokal. Ikke «kå».'], ['l', 'Lang l-lyd. Ikke «ell».'], ['m', 'Lang m med lukket munn. Ikke «emm».'],
+        ['n', 'Lang n-lyd. Ikke «enn».'], ['o', 'O-lyden som i «sol».'], ['o-i-sol', 'O-lyden slik den høres i «sol».'],
+        ['p', 'Kort p, bare et lite pust. Ikke «pe».'], ['r', 'R uten vokal. Ikke «ærr».'], ['s', 'Lang s-lyd som en slange. Ikke «ess».'],
+        ['t', 'Kort t, uten vokal. Ikke «te».'], ['u', 'U-lyden som i «ull».'], ['v', 'Lang v-lyd. Ikke «ve».'],
+        ['y', 'Lang y som i «yoghurt».'], ['æ', 'Lang æ som i «ærfugl».'], ['ø', 'Lang ø som i «øye».'], ['å', 'Lang å som i «ål».'],
+      ];
+      const grid = document.getElementById('grid');
+      const cmd = document.getElementById('cmd');
+      const chosen = new Set();
+      for (const [l, how] of L) {
+        const c = document.createElement('div');
+        c.className = 'card';
+        c.innerHTML = `<h2>${l.split('-')[0]} <small>lyd-${l}</small></h2><div class="how">${how}</div><audio controls preload="none" src="./forsok-bokstavlyder/lyd-${l}.mp3"></audio><label><input type="checkbox" data-l="${l}"> Riktig lyd, bruk den</label>`;
+        grid.appendChild(c);
+      }
+      grid.addEventListener('change', (e) => {
+        const l = e.target.dataset.l;
+        if (!l) return;
+        e.target.checked ? chosen.add(l) : chosen.delete(l);
+        cmd.textContent = chosen.size ? `node scripts/lag-lyd.mjs --godkjenn ${[...chosen].join(',')}` : 'node scripts/lag-lyd.mjs --godkjenn (ingen valgt ennå)';
+      });
+    </script>
+  </body>
+</html>
