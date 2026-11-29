@@ -21,7 +21,9 @@ npm run preview    # serverer dist/ på http://localhost:4173
 2. Åpne adressen i Chrome på nettbrettet. Chrome tilbyr «Installer app» (eller meny → «Legg til på startskjermen»).
 3. Åpne appen én gang med nett. Etter det virker den uten nett.
 
-Publisering er en egen beslutning og er ikke gjort.
+### Utrulling
+
+Appen ligger på **https://trond-sys.github.io/noellas-dyrehage/**. Hver push til `main` bygger og legger ut en ny versjon automatisk (`.github/workflows/pages.yml`). På nettbrettet: åpne adressen i Chrome, trykk de tre prikkene → «Installer app». Appen oppdaterer seg selv neste gang den åpnes med nett.
 
 ## Illustrasjoner
 
