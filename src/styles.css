@@ -193,23 +193,39 @@ button {
 
 .hold-btn {
   position: relative;
-  width: 56px;
-  height: 56px;
-  border: none;
-  background: transparent;
-  color: var(--ink-soft);
+  min-height: 56px;
+  padding: 4px 14px 4px 6px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 18px;
+  touch-action: none;
+}
+.hold-ring {
+  position: relative;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
-  cursor: pointer;
-  opacity: 0.75;
 }
-.hold-btn svg {
+.hold-ring svg {
   position: absolute;
-  inset: 6px;
+  inset: 0;
 }
 .hold-icon {
   display: grid;
   place-items: center;
+}
+.hold-label {
+  min-width: 64px;
 }
 
 /* ---------- Kartet ---------- */

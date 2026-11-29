@@ -95,12 +95,17 @@ export function HoldButton({ onDone, label, ms = 2000 }: { onDone: () => void; l
       onKeyUp={stop}
       onContextMenu={(e) => e.preventDefault()}
     >
-      <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">
-        <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="3" />
-        <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray={`${progress * 106.8} 200`} transform="rotate(-90 20 20)" />
-      </svg>
-      <span className="hold-icon">
-        <Icon name="voksen" size={24} />
+      <span className="hold-ring">
+        <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">
+          <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="3" />
+          <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray={`${progress * 106.8} 200`} transform="rotate(-90 20 20)" />
+        </svg>
+        <span className="hold-icon">
+          <Icon name="voksen" size={22} />
+        </span>
+      </span>
+      <span className="hold-label" aria-hidden="true">
+        {progress > 0 ? 'Hold inne …' : label}
       </span>
     </button>
   );
