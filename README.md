@@ -65,7 +65,9 @@ Appen spiller lyd i denne rekkefølgen: eget opptak fra voksendelen → innebygd
 **Spille inn selv (på nettbrettet):** Voksendelen → **Spill inn**. Velg gruppe (bokstavlyder, ord, setninger, tall, instruksjoner, replikker), og ta én lyd om gangen: Spill inn → Stopp → hør → Behold (går til neste) eller På nytt. Egne opptak går foran de innebygde filene og kan slettes igjen. Mikrofon krever HTTPS (eller localhost):
 - Under utvikling på Android-nettbrettet, enkleste vei: åpne `chrome://flags` i Chrome på nettbrettet, søk «Insecure origins treated as secure», skriv inn `http://<pc-ens-ip>:5180` i feltet, sett den til Enabled og start Chrome på nytt. Da virker mikrofonen mot den vanlige `npm run dev`-adressen.
 - Alternativ: `npm run sertifikat` lager `dev.pfx`, så kjører `npm run dev` på https. Åpne `https://<pc-ens-ip>:5180` på nettbrettet, trykk «Avansert» → «Fortsett til …» på sertifikatadvarselen.
-- Opptakene ligger i nettleserens lagring på enheten. For å bake dem inn i appen: ta sikkerhetskopi i voksendelen, og kjør `node scripts/opptak-fra-kopi.mjs <kopi.json>`. Da legges de i `src/lyd/` og erstatter de innebygde filene med samme ID.
+- **Rett inn i appen (enklest):** kjør `npm run dev` på PC-en og åpne studioet derfra, enten på PC-en (http://localhost:5180) eller på nettbrettet (http://<pc-ens-ip>:5180 med unntaket over). Hvert opptak du beholder legges da også rett i `src/lyd/` på PC-en og blir med i neste bygg og push. Knappen «Legg alle egne opptak på denne enheten i appen» sender det som alt ligger lagret på enheten.
+- Opptak gjort i den installerte appen (github.io) ligger bare på enheten. For å få dem inn i appen: ta sikkerhetskopi i voksendelen, flytt filen til PC-en og kjør `node scripts/opptak-fra-kopi.mjs <kopi.json>`.
+- Nye filer i `src/lyd/` tas i bruk ved neste `npm run dev`-start eller `npm run build`; utviklingsserveren laster ikke siden på nytt midt i en innspilling.
 
 **Innebygde lydfiler lages med ElevenLabs** (`scripts/lag-lyd.mjs`). Alle instruksjoner, ord, setninger, tall, Luthers replikker, scener, støttetekster og feiringer: 272 ulike tekster, rundt 11 000 tegn.
 

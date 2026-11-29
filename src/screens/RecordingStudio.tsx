@@ -23,6 +23,27 @@ const GROUPS: { kind: CueKind; label: string; hint: string }[] = [
 
 type Phase = 'idle' | 'recording' | 'review' | 'saving';
 
+/** Kjører appen fra utviklingsserveren på PC-en, kan opptak sendes rett inn i src/lyd/ og bli med i neste bygg. */
+const DEV_INBOX = import.meta.env.DEV;
+
+async function sendToApp(id: string, blob: Blob): Promise<boolean> {
+  try {
+    const r = await fetch(`/__lyd/${id}`, { method: 'POST', headers: { 'content-type': blob.type || 'audio/webm' }, body: blob });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function listInApp(): Promise<Set<string>> {
+  try {
+    const r = await fetch('/__lyd/liste');
+    return new Set<string>(r.ok ? await r.json() : []);
+  } catch {
+    return new Set();
+  }
+}
+
 function pickMime(): string {
   if (typeof MediaRecorder === 'undefined') return '';
   return ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'].find((m) => MediaRecorder.isTypeSupported(m)) ?? '';
@@ -37,6 +58,8 @@ export function RecordingStudio() {
   const [error, setError] = useState<string | null>(null);
   const [seconds, setSeconds] = useState(0);
   const [ownCount, setOwnCount] = useState<Record<string, number>>({});
+  const [inApp, setInApp] = useState<Set<string>>(new Set());
+  const [notice, setNotice] = useState<string | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const recRef = useRef<MediaRecorder | null>(null);
   const chunks = useRef<Blob[]>([]);
@@ -61,6 +84,16 @@ export function RecordingStudio() {
     setIndex(0);
     discard();
   }, [kind]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (DEV_INBOX) void listInApp().then(setInApp);
+  }, []);
+
+  useEffect(() => {
+    if (!notice) return;
+    const t = setTimeout(() => setNotice(null), 3000);
+    return () => clearTimeout(t);
+  }, [notice]);
 
   useEffect(
     () => () => {
@@ -125,8 +158,23 @@ export function RecordingStudio() {
     setPhase('saving');
     await putRecording({ cueId: cue.id, blob: review.blob, mime: review.blob.type, createdAt: new Date().toISOString(), source: 'opptak' });
     await refreshRecordings();
+    if (DEV_INBOX && (await sendToApp(cue.id, review.blob))) {
+      setInApp((s) => new Set(s).add(cue.id));
+      setNotice('Lagret på enheten og i appen (src/lyd).');
+    } else {
+      setNotice('Lagret på enheten.');
+    }
     discard();
     if (index < list.length - 1) setIndex(index + 1);
+  }
+
+  /** Sender alle egne opptak på denne enheten til appen (bare mot utviklingsserveren). */
+  async function sendAllToApp() {
+    const recs = await listRecordings();
+    let n = 0;
+    for (const r of recs) if (await sendToApp(r.cueId, r.blob)) n++;
+    setInApp(await listInApp());
+    setNotice(`${n} av ${recs.length} opptak lagt i appen.`);
   }
 
   async function removeOwn() {
@@ -190,10 +238,16 @@ export function RecordingStudio() {
           <p className="studio-hint">{cue.guidance || group.hint}</p>
           <p className={`studio-status s-${source ?? 'none'}`}>
             {source === 'opptak' ? 'Ditt opptak er i bruk' : source === 'innebygd' ? 'Innebygd stemme er i bruk' : cue.ttsAllowed ? 'Ingen fil, talesyntese brukes' : 'Mangler. En voksen sier lyden i spillet.'}
+            {DEV_INBOX && inApp.has(cue.id) ? ' · ligger i appen' : ''}
           </p>
         </div>
 
         {error && <p className="rec-err">{error}</p>}
+        {notice && (
+          <p className="ok-msg" role="status">
+            {notice}
+          </p>
+        )}
 
         <div className="studio-actions">
           {phase === 'idle' && (
@@ -234,9 +288,18 @@ export function RecordingStudio() {
           {phase === 'saving' && <span className="studio-count">Lagrer …</span>}
         </div>
       </div>
-      <p className="note">
-        Opptakene lagres på denne enheten og går foran de innebygde filene. Ta sikkerhetskopi under «Sikkerhetskopi», så kan de bakes inn i appen med <code>scripts/opptak-fra-kopi.mjs</code>.
-      </p>
+      {DEV_INBOX ? (
+        <div className="row-wrap">
+          <button type="button" className="pbtn ghost" onClick={() => void sendAllToApp()}>
+            Legg alle egne opptak på denne enheten i appen
+          </button>
+          <p className="note">Appen kjører fra PC-en, så hvert opptak du beholder legges også rett i <code>src/lyd/</code> og blir med i neste bygg.</p>
+        </div>
+      ) : (
+        <p className="note">
+          Opptakene lagres på denne enheten og går foran de innebygde filene. Ta sikkerhetskopi under «Sikkerhetskopi», så kan de bakes inn i appen med <code>scripts/opptak-fra-kopi.mjs</code>.
+        </p>
+      )}
     </div>
   );
 }
