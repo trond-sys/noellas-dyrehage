@@ -91,7 +91,7 @@ Azure kan uttale rene bokstavlyder via IPA (`<phoneme>` i SSML), så bokstavlyde
 
 **ElevenLabs.** Standardmodellen er `eleven_turbo_v2_5` med språkkode `no`: den eneste måten å tvinge norsk på. `eleven_multilingual_v2` gjetter språk og leser bokmål som dansk. Gratisplanen har 10 000 credits i måneden (turbo bruker 0,5 per tegn, så hele appen koster ca. 5 500) og kan bare bruke ElevenLabs' egne stemmer via API; de ekte norske stemmene i Voice Library (`--norsk` lister dem, `--legg-til` legger dem på kontoen) krever Starter-planen.
 
-**Status:** alle 272 tekster er laget med stemmen Jessica (28. november 2026) og ligger i `src/lyd/` (3,9 MB). Kjør skriptet igjen etter nye tekster; det lager bare det som mangler.
+**Status:** alle 272 tekster er laget med Azure-stemmen **Harper** (`nb-NO-Harper:MAI-Voice-2.1`, 8. desember 2026) og ligger i `src/lyd/`. Kjør `node scripts/lag-lyd.mjs --motor azure --stemme "nb-NO-Harper:MAI-Voice-2.1"` etter nye tekster; det lager bare det som mangler. (Jessica fra ElevenLabs var i bruk 28. november til 8. desember.)
 
 `--lyder` prøver også bokstavlydene og legger dem i `lyd/forsok-bokstavlyder/`. Åpne `lyd/bokstavlyder.html` i appens utviklingsserver (http://localhost:5180/lyd/bokstavlyder.html), hør gjennom, kryss av de som er rene lyder, og kjør kommandoen siden gir deg (`--godkjenn s,m,i`). Bare da havner de i appen.
 

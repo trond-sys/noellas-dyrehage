@@ -7,21 +7,27 @@
     <style>
       body { font-family: system-ui, sans-serif; background: #fbe5bb; color: #3a2a1e; margin: 0; padding: 32px; }
       h1 { font-size: 28px; margin: 0 0 8px; }
+      h2.group { font-size: 20px; margin: 26px 0 6px; color: #6a5646; }
       p { max-width: 64ch; }
-      .card { background: #fff6e2; border: 3px solid #3a2a1e; border-radius: 20px; padding: 18px 22px; margin: 18px 0; max-width: 620px; }
-      .card h2 { margin: 0 0 6px; font-size: 22px; }
+      .card { background: #fff6e2; border: 3px solid #3a2a1e; border-radius: 20px; padding: 18px 22px; margin: 14px 0; max-width: 620px; }
+      .card h3 { margin: 0 0 6px; font-size: 22px; }
       .card small { color: #6a5646; }
       audio { width: 100%; margin-top: 10px; }
-      .note { background: #fff3cf; border: 2px dashed #3a2a1e; border-radius: 14px; padding: 12px 16px; max-width: 620px; }
     </style>
   </head>
   <body>
     <h1>Stemmeprøver</h1>
-    <p>Alle sier: «Jeg heter Luther. Jeg bjeffer bare litt når jeg finner en lyd. Hør her! Trykk på bokstaven som lager denne lyden.» Dette er ElevenLabs' egne stemmer, som gratisplanen kan bruke. De er engelske i bunn, så lytt etter aksent.</p>
-    <div class="card"><h2>Sarah</h2><small>Kvinne, rolig og trygg.</small><audio controls src="./prove-Sarah.mp3"></audio></div>
-    <div class="card"><h2>Lily</h2><small>Kvinne, myk.</small><audio controls src="./prove-Lily.mp3"></audio></div>
-    <div class="card"><h2>Jessica</h2><small>Kvinne, leken og varm.</small><audio controls src="./prove-Jessica.mp3"></audio></div>
-    <div class="card"><h2>Alice</h2><small>Kvinne, tydelig, «lærer».</small><audio controls src="./prove-Alice.mp3"></audio></div>
-    <p class="note">De ekte norske stemmene i biblioteket (Martin, Mia, Kristine …) krever Starter-planen for å brukes via API. Starter gir også 30 000 credits i måneden, nok til alt innholdet på én gang.</p>
+    <p>Alle sier: «Jeg heter Luther. Jeg bjeffer bare litt når jeg finner en lyd. Hør her! Trykk på bokstaven som lager denne lyden.»</p>
+
+    <h2 class="group">Azure, innfødte norske stemmer (gratis)</h2>
+    <div class="card"><h3>Pernille</h3><small>Kvinne. Azure sin vanlige norske stemme.</small><audio controls src="./prove-Pernille.mp3"></audio></div>
+    <div class="card"><h3>Iselin</h3><small>Kvinne.</small><audio controls src="./prove-Iselin.mp3"></audio></div>
+    <div class="card"><h3>Finn</h3><small>Mann.</small><audio controls src="./prove-Finn.mp3"></audio></div>
+    <div class="card"><h3>Harper (MAI-Voice 2.1)</h3><small>Kvinne. Microsofts nyeste modell, laget for fortelling.</small><audio controls src="./prove-nb-NO-Harper-MAI-Voice-2-1.mp3"></audio></div>
+    <div class="card"><h3>Grant (MAI-Voice 2.1)</h3><small>Mann. Samme nye modell.</small><audio controls src="./prove-nb-NO-Grant-MAI-Voice-2-1.mp3"></audio></div>
+    <div class="card"><h3>Pernille (Dragon Latest)</h3><small>Kvinne. Pernille på en nyere modell.</small><audio controls src="./prove-nb-NO-Pernille-DragonLatestNeural.mp3"></audio></div>
+
+    <h2 class="group">ElevenLabs (den som ligger i appen nå)</h2>
+    <div class="card"><h3>Jessica</h3><small>Engelsk stemme som snakker norsk.</small><audio controls src="./prove-Jessica.mp3"></audio></div>
   </body>
 </html>

@@ -14,6 +14,7 @@
 //   node scripts/lag-lyd.mjs --lyder              prøver også bokstavlydene, til lyd/forsok-bokstavlyder/ (du godkjenner)
 //   node scripts/lag-lyd.mjs --godkjenn s,m,i     legger godkjente bokstavlyder i appen (eller: --godkjenn alle)
 //   node scripts/lag-lyd.mjs --overskriv          lager på nytt selv om filen finnes
+//   node scripts/lag-lyd.mjs --motor azure --stil narrator   stil for stemmer som har det (Harper: narrator, audiobook)
 //   node scripts/lag-lyd.mjs --modell eleven_v3   annen ElevenLabs-modell (standard: eleven_turbo_v2_5, kan tvinges til norsk)
 //   node scripts/lag-lyd.mjs --norsk              ElevenLabs: finner norske stemmer i Voice Library (krever betalt plan å bruke)
 //   node scripts/lag-lyd.mjs --legg-til <eier>/<stemme-id> [navn]   ElevenLabs: legger en av dem til på kontoen
@@ -30,7 +31,9 @@ const opt = (n, d) => {
   const i = args.indexOf(n);
   return i >= 0 && args[i + 1] ? args[i + 1] : d;
 };
-const readKey = (file) => (existsSync(file) ? readFileSync(file, 'utf8').trim() : '');
+// Plukker ut selve nøkkelen selv om hele «Keys and Endpoint»-siden ble limt inn. Skrives aldri ut.
+const pickKey = (text) => (text.match(/[A-Za-z0-9_]{24,}/) ?? [''])[0];
+const readKey = (file) => (existsSync(file) ? pickKey(readFileSync(file, 'utf8')) : '');
 
 const DRY = flag('--tørr') || flag('--torr');
 const ONLY = opt('--bare');
@@ -39,9 +42,9 @@ const OUT_PHONEMES = 'lyd/forsok-bokstavlyder';
 const PROVE = opt('--prøve') ?? opt('--prove');
 
 // Motor: --motor azure|elevenlabs. Uten valg: Azure hvis bare Azure-nøkkelen finnes, ellers ElevenLabs.
-const ELEVEN_KEY = process.env.ELEVENLABS_API_KEY || readKey('.elevenlabs.key');
-const AZURE_KEY = process.env.AZURE_SPEECH_KEY || readKey('.azure-speech.key');
-const AZURE_REGION = opt('--region') || process.env.AZURE_SPEECH_REGION || readKey('.azure-speech.region') || 'westeurope';
+const ELEVEN_KEY = pickKey(process.env.ELEVENLABS_API_KEY ?? '') || readKey('.elevenlabs.key');
+const AZURE_KEY = pickKey(process.env.AZURE_SPEECH_KEY ?? '') || readKey('.azure-speech.key');
+const AZURE_REGION = (opt('--region') || process.env.AZURE_SPEECH_REGION || (existsSync('.azure-speech.region') ? readFileSync('.azure-speech.region', 'utf8') : '') || 'westeurope').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
 const ENGINE = opt('--motor', AZURE_KEY && !ELEVEN_KEY ? 'azure' : 'elevenlabs');
 const AZURE = ENGINE === 'azure';
 
@@ -51,6 +54,8 @@ const ELEVEN_FORMAT = 'mp3_22050_32';
 const AZURE_FORMAT = 'audio-24khz-48kbitrate-mono-mp3';
 /** Litt roligere tempo enn standard, siden det er en femåring som hører. */
 const AZURE_RATE = opt('--tempo', '-6%');
+/** Valgfri stil for stemmer som har det (Harper: narrator, audiobook; Grant: educational). */
+const AZURE_STYLE = opt('--stil', '');
 
 // Appens eget lydregister, lastet gjennom Vite så TypeScript og JSON virker.
 const server = await createServer({ configFile: 'vite.config.ts', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', logLevel: 'error' });
@@ -130,15 +135,17 @@ async function azureFetch(path, init = {}) {
 }
 
 function azureVoiceName(arg) {
-  if (/Neural$/i.test(arg)) return arg;
+  // Fullt navn (nb-NO-…, med kolon for nyere modeller) brukes som det er; ellers kort navn som Pernille.
+  if (/^nb-NO-/i.test(arg) || arg.includes(':')) return arg;
   const name = arg.charAt(0).toUpperCase() + arg.slice(1).toLowerCase();
   return `nb-NO-${name}Neural`;
 }
 
 /** SSML for en vanlig tekst, eller for en bokstavlyd med IPA hvis ipa er satt. */
 function ssml(text, voice, ipa) {
-  const inner = ipa ? `<phoneme alphabet="ipa" ph="${esc(ipa)}">${esc(text.replace(/\.$/, ''))}</phoneme>` : `<prosody rate="${AZURE_RATE}">${esc(text)}</prosody>`;
-  return `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="nb-NO"><voice name="${voice}">${inner}</voice></speak>`;
+  let inner = ipa ? `<phoneme alphabet="ipa" ph="${esc(ipa)}">${esc(text.replace(/\.$/, ''))}</phoneme>` : `<prosody rate="${AZURE_RATE}">${esc(text)}</prosody>`;
+  if (AZURE_STYLE && !ipa) inner = `<mstts:express-as style="${esc(AZURE_STYLE)}">${inner}</mstts:express-as>`;
+  return `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="http://www.w3.org/2001/mstts" xml:lang="nb-NO"><voice name="${voice}">${inner}</voice></speak>`;
 }
 
 async function azureSynth(text, ipa) {
