@@ -7,3 +7,5 @@ illustrasjoner/*.zip
 .elevenlabs.key
 lyd/prove-*.mp3
 dev.pfx
+.azure-speech.key
+.azure-speech.region

@@ -69,7 +69,7 @@ Appen spiller lyd i denne rekkefølgen: eget opptak fra voksendelen → innebygd
 - Opptak gjort i den installerte appen (github.io) ligger bare på enheten. For å få dem inn i appen: ta sikkerhetskopi i voksendelen, flytt filen til PC-en og kjør `node scripts/opptak-fra-kopi.mjs <kopi.json>`.
 - Nye filer i `src/lyd/` tas i bruk ved neste `npm run dev`-start eller `npm run build`; utviklingsserveren laster ikke siden på nytt midt i en innspilling.
 
-**Innebygde lydfiler lages med ElevenLabs** (`scripts/lag-lyd.mjs`). Alle instruksjoner, ord, setninger, tall, Luthers replikker, scener, støttetekster og feiringer: 272 ulike tekster, rundt 11 000 tegn.
+**Innebygde lydfiler lages med `scripts/lag-lyd.mjs`**, med ElevenLabs eller Azure som motor. Alle instruksjoner, ord, setninger, tall, Luthers replikker, scener, støttetekster og feiringer: 272 ulike tekster, rundt 11 000 tegn.
 
 ```
 $env:ELEVENLABS_API_KEY = "nøkkelen"            # bare i dette PowerShell-vinduet, aldri i filer
@@ -78,7 +78,18 @@ node scripts/lag-lyd.mjs --stemmer                # stemmene på kontoen
 node scripts/lag-lyd.mjs --stemme <navn eller id> # lager filene som mangler
 ```
 
-Standardmodellen er `eleven_turbo_v2_5` med språkkode `no`: den eneste måten å tvinge norsk på. `eleven_multilingual_v2` gjetter språk og leser bokmål som dansk. Gratisplanen har 10 000 credits i måneden (turbo bruker 0,5 per tegn, så hele appen koster ca. 5 500) og kan bare bruke ElevenLabs' egne stemmer via API; de ekte norske stemmene i Voice Library (`--norsk` lister dem, `--legg-til` legger dem på kontoen) krever Starter-planen.
+**Azure (innfødte norske stemmer: Pernille, Finn, Iselin).** Lag en gratis Azure-konto på portal.azure.com, opprett en ressurs av typen «Speech» (prisnivå Free F0, region West Europe), og hent «Key 1» og regionen under «Keys and Endpoint». Legg nøkkelen i `.azure-speech.key` og regionen (f.eks. `westeurope`) i `.azure-speech.region` i prosjektmappen (begge ignorert av git). Gratisnivået gir 500 000 tegn i måneden; hele appen er ca. 11 000.
+
+```
+node scripts/lag-lyd.mjs --motor azure --stemmer                       # de norske stemmene
+node scripts/lag-lyd.mjs --motor azure --stemme Pernille --prøve "Hei!" # hør en prøve (lyd/prove-Pernille.mp3)
+node scripts/lag-lyd.mjs --motor azure --stemme Pernille --overskriv   # bytt ut alle filene
+node scripts/lag-lyd.mjs --motor azure --stemme Pernille --lyder --bare bokstavlyd   # bokstavlyder med IPA, til godkjenning
+```
+
+Azure kan uttale rene bokstavlyder via IPA (`<phoneme>` i SSML), så bokstavlydene har bedre sjanse der enn hos ElevenLabs. De må fortsatt godkjennes før de havner i appen.
+
+**ElevenLabs.** Standardmodellen er `eleven_turbo_v2_5` med språkkode `no`: den eneste måten å tvinge norsk på. `eleven_multilingual_v2` gjetter språk og leser bokmål som dansk. Gratisplanen har 10 000 credits i måneden (turbo bruker 0,5 per tegn, så hele appen koster ca. 5 500) og kan bare bruke ElevenLabs' egne stemmer via API; de ekte norske stemmene i Voice Library (`--norsk` lister dem, `--legg-til` legger dem på kontoen) krever Starter-planen.
 
 **Status:** alle 272 tekster er laget med stemmen Jessica (28. november 2026) og ligger i `src/lyd/` (3,9 MB). Kjør skriptet igjen etter nye tekster; det lager bare det som mangler.
 
