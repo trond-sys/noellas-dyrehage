@@ -101,7 +101,7 @@ Azure kan uttale rene bokstavlyder via IPA (`<phoneme>` i SSML), så bokstavlyde
 - Instruksjoner og replikker leses med norsk talesyntese. Høyttalerknappen kan alltid prøve igjen.
 - Opptak gjøres eller importeres under **For voksne → Lyd og opptak**. Der står hvert lyd-ID, hva som skal sies og råd om uttalen («Lang s-lyd som en slange. Ikke «ess».»).
 
-**Mangler nå:** de 25 bokstavlydene (`lyd-a` … `lyd-å` og `lyd-o-i-sol`) til de er godkjent eller spilt inn. Listen vises i voksendelen.
+**Bokstavlyder i appen (godkjent 8. desember 2026, Harper via IPA):** e, h, l, m, n, o, o-i-sol, r, t, y, ø, å. **Mangler fortsatt:** a, b, d, f, g, i, j, k, p, s, u, v, æ. De spilles inn i voksendelen → Spill inn → Bokstavlyder; til da får barnet voksenvarianten på dem.
 
 ## Tolkninger av oppdraget
 
