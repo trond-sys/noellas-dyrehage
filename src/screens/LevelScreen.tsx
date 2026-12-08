@@ -14,7 +14,7 @@ import { now, type HelpLevel, type SaveState, type Session, type TaskResult } fr
 import { hasInteracted, playCue, sayText, stopAll } from '../audio/audio';
 import { Ceremonies } from './Ceremony';
 import { TaskBackdrop, hasBackdrop } from '../art/TaskBackdrop';
-import { FIXED_PHRASES } from '../content/ekstraTekster';
+import { FIXED_PHRASES, pickPraise } from '../content/ekstraTekster';
 
 interface Flow {
   wrong: number;
@@ -40,6 +40,7 @@ export function LevelScreen({ onExit, onOpenLevel }: { onExit: (to: 'map' | 'fre
   const [react, setReact] = useState<'yay' | 'hmm' | null>(null);
   const [sceneKey, setSceneKey] = useState(0);
   const advanceTimer = useRef<number | null>(null);
+  const lastPraise = useRef<string | undefined>(undefined);
 
   const task = session && session.stage === 'tasks' ? session.tasks[session.index] : undefined;
   const flowSaved = (session?.taskState?.taskId === task?.id ? (session?.taskState?.data as { flow?: Flow; view?: unknown }) : undefined) ?? {};
@@ -117,8 +118,10 @@ export function LevelScreen({ onExit, onOpenLevel }: { onExit: (to: 'map' | 'fre
       adultAssisted: f.adult,
       completedAt: now(),
     };
-    const praise = task.assessment === 'completion_only' ? support.independentFinish : result.firstCorrect && result.help === 0 ? support.independentFinish : support.guidedFinish;
-    say(praise ?? 'Der satt den!');
+    const independent = task.assessment === 'completion_only' || (result.firstCorrect && result.help === 0);
+    const praise = pickPraise(independent ? 'independent' : 'guided', independent ? support.independentFinish : support.guidedFinish, lastPraise.current);
+    lastPraise.current = praise;
+    say(praise);
     setReact('yay');
     if (advanceTimer.current) clearTimeout(advanceTimer.current);
     const preview = Boolean(session.preview);

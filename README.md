@@ -69,7 +69,7 @@ Appen spiller lyd i denne rekkefølgen: eget opptak fra voksendelen → innebygd
 - Opptak gjort i den installerte appen (github.io) ligger bare på enheten. For å få dem inn i appen: ta sikkerhetskopi i voksendelen, flytt filen til PC-en og kjør `node scripts/opptak-fra-kopi.mjs <kopi.json>`.
 - Nye filer i `src/lyd/` tas i bruk ved neste `npm run dev`-start eller `npm run build`; utviklingsserveren laster ikke siden på nytt midt i en innspilling.
 
-**Innebygde lydfiler lages med `scripts/lag-lyd.mjs`**, med ElevenLabs eller Azure som motor. Alle instruksjoner, ord, setninger, tall, Luthers replikker, scener, støttetekster og feiringer: 272 ulike tekster, rundt 11 000 tegn.
+**Innebygde lydfiler lages med `scripts/lag-lyd.mjs`**, med ElevenLabs eller Azure som motor. Alle instruksjoner, ord, setninger, tall, Luthers replikker, scener, støttetekster, skryt og feiringer: 289 ulike tekster, rundt 11 200 tegn.
 
 ```
 $env:ELEVENLABS_API_KEY = "nøkkelen"            # bare i dette PowerShell-vinduet, aldri i filer
@@ -91,7 +91,7 @@ Azure kan uttale rene bokstavlyder via IPA (`<phoneme>` i SSML), så bokstavlyde
 
 **ElevenLabs.** Standardmodellen er `eleven_turbo_v2_5` med språkkode `no`: den eneste måten å tvinge norsk på. `eleven_multilingual_v2` gjetter språk og leser bokmål som dansk. Gratisplanen har 10 000 credits i måneden (turbo bruker 0,5 per tegn, så hele appen koster ca. 5 500) og kan bare bruke ElevenLabs' egne stemmer via API; de ekte norske stemmene i Voice Library (`--norsk` lister dem, `--legg-til` legger dem på kontoen) krever Starter-planen.
 
-**Status:** alle 272 tekster er laget med Azure-stemmen **Harper** (`nb-NO-Harper:MAI-Voice-2.1`, 8. desember 2026) og ligger i `src/lyd/`. Kjør `node scripts/lag-lyd.mjs --motor azure --stemme "nb-NO-Harper:MAI-Voice-2.1"` etter nye tekster; det lager bare det som mangler. (Jessica fra ElevenLabs var i bruk 28. november til 8. desember.)
+**Status:** alle 289 tekster er laget med Azure-stemmen **Harper** (`nb-NO-Harper:MAI-Voice-2.1`, 8. desember 2026) og ligger i `src/lyd/`. Kjør `node scripts/lag-lyd.mjs --motor azure --stemme "nb-NO-Harper:MAI-Voice-2.1"` etter nye tekster; det lager bare det som mangler. (Jessica fra ElevenLabs var i bruk 28. november til 8. desember.)
 
 `--lyder` prøver også bokstavlydene og legger dem i `lyd/forsok-bokstavlyder/`. Åpne `lyd/bokstavlyder.html` i appens utviklingsserver (http://localhost:5180/lyd/bokstavlyder.html), hør gjennom, kryss av de som er rene lyder, og kjør kommandoen siden gir deg (`--godkjenn s,m,i`). Bare da havner de i appen.
 

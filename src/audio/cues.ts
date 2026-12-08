@@ -1,5 +1,5 @@
 import type { Library, Task } from '../content/types';
-import { FIXED_PHRASES, OFFLINE_MISSIONS } from '../content/ekstraTekster';
+import { FIXED_PHRASES, OFFLINE_MISSIONS, PRAISE } from '../content/ekstraTekster';
 
 /**
  * Lydregisteret: alt appen kan si, med stabile ID-er. Denne modulen har ingen
@@ -159,5 +159,6 @@ export function freeTexts(lib: Library): FreeText[] {
   for (const m of lib.medals) add(`${m.title}! ${m.scene}`, 'feiring');
   for (const m of OFFLINE_MISSIONS) add(m.text, 'oppdrag');
   for (const t of Object.values(FIXED_PHRASES)) add(t, 'fast');
+  for (const t of [...PRAISE.independent, ...PRAISE.guided]) add(t, 'feiring');
   return [...out.values()];
 }
